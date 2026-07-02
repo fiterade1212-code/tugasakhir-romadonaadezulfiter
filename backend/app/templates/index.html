@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+    --navy-900:#062429;
+    --navy-800:#062429;
+    --navy-700:#062429;
+    --blue-600:#2F6FED;
+    --blue-500:#4C8BFF;
+    --gold-500:#CB9B3D;
+    --gold-300:#E4C170;
+    --paper:#F5F7FB;
+    --white:#FFFFFF;
+    --ink-800:#1C2534;
+    --ink-700:#33415C;
+    --ink-400:#8592AB;
+    --line:#E4E8F0;
+    --good:#2E9E5B;
+    --warn:#D98A1F;
+    --bad:#D64545;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink-700);
+    height:100vh;
+    overflow:hidden;
+}
+
+h1,h2,h3,.brand-name{
+    font-family:'Fraunces',serif;
+}
+
+/* ============ APP SHELL ============ */
+
+.app{
+    display:flex;
+    height:100vh;
+}
+
+/* ============ SIDEBAR ============ */
+
+.sidebar{
+    width:264px;
+    flex-shrink:0;
+    background:var(--navy-900);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    padding:24px 18px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 6px 26px 6px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    margin-bottom:22px;
+}
+
+.seal{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    flex-shrink:0;
+    border:2px solid var(--gold-500);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.seal::before{
+    content:"";
+    position:absolute;
+    inset:4px;
+    border-radius:50%;
+    border:1px solid rgba(203,155,61,.55);
+}
+
+.seal span{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--gold-300);
+    letter-spacing:.5px;
+}
+
+.brand-name{
+    font-size:16.5px;
+    font-weight:600;
+    line-height:1.25;
+}
+
+.brand-sub{
+    font-size:11px;
+    color:var(--gold-300);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    margin-top:2px;
+}
+
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.nav-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    color:rgba(255,255,255,.72);
+    font-size:14.5px;
+    font-weight:500;
+    transition:.18s;
+    border:1px solid transparent;
+    user-select:none;
+}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.06);
+    color:#fff;
+}
+
+.nav-item.active{
+    background:var(--navy-700);
+    color:#fff;
+    border-color:rgba(203,155,61,.35);
+}
+
+.nav-icon{
+    width:20px;
+    text-align:center;
+    font-size:16px;
+    flex-shrink:0;
+}
+
+.nav-badge{
+    margin-left:auto;
+    background:var(--gold-500);
+    color:var(--navy-900);
+    font-size:10.5px;
+    font-weight:700;
+    padding:1px 7px;
+    border-radius:20px;
+}
+
+.sidebar-footer{
+    margin-top:auto;
+    padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:11.5px;
+    color:rgba(255,255,255,.4);
+    line-height:1.6;
+}
+
+.status-dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--good);
+    margin-right:6px;
+    box-shadow:0 0 0 3px rgba(46,158,91,.18);
+}
+
+/* ============ MAIN ============ */
+
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+}
+
+.topbar{
+    height:66px;
+    flex-shrink:0;
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+}
+
+.topbar h1{
+    font-size:19px;
+    font-weight:600;
+    color:var(--navy-900);
+}
+
+.topbar .sub{
+    font-size:12.5px;
+    color:var(--ink-400);
+    margin-top:2px;
+    font-family:'Inter',sans-serif;
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    font-size:20px;
+    color:var(--navy-900);
+    cursor:pointer;
+    margin-right:14px;
+}
+
+.view{
+    flex:1;
+    overflow-y:auto;
+    display:none;
+}
+
+.view.active{
+    display:flex;
+    flex-direction:column;
+}
+
+/* ============ CHAT VIEW ============ */
+
+#chatbox{
+    flex:1;
+    overflow-y:auto;
+    padding:26px 30px;
+}
+
+.message{
+    display:flex;
+    margin-bottom:20px;
+    animation:fade .3s ease;
+}
+
+.message.user{
+    justify-content:flex-end;
+}
+
+.avatar{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:var(--navy-700);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-right:12px;
+    flex-shrink:0;
+    font-size:16px;
+}
+
+.message.user .avatar{
+    order:2;
+    margin-left:12px;
+    margin-right:0;
+    background:var(--gold-500);
+    color:var(--navy-900);
+}
+
+.bubble{
+    max-width:68%;
+    padding:14px 17px;
+    line-height:1.65;
+    border-radius:14px;
+    font-size:14.5px;
+    word-break:break-word;
+}
+
+.message.bot .bubble{
+    background:#fff;
+    border:1px solid var(--line);
+    border-bottom-left-radius:4px;
+}
+
+.message.user .bubble{
+    background:var(--blue-600);
+    color:#fff;
+    border-bottom-right-radius:4px;
+}
+
+.time{
+    font-size:10.5px;
+    color:var(--ink-400);
+    margin-top:8px;
+    text-align:right;
+}
+
+.message.user .time{
+    color:rgba(255,255,255,.75);
+}
+
+.nlp-card{
+    margin-top:13px;
+    padding:12px 13px;
+    border-radius:10px;
+    background:var(--paper);
+    border-left:3px solid var(--gold-500);
+    font-size:12.5px;
+    color:var(--ink-700);
+}
+
+.nlp-card .nlp-title{
+    font-weight:600;
+    color:var(--navy-900);
+    margin-bottom:6px;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    font-family:'IBM Plex Mono',monospace;
+}
+
+.nlp-card div.row{
+    margin:4px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.nlp-card .val{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--navy-700);
+}
+
+.quick-suggestions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:0 30px 16px 30px;
+}
+
+.chip{
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--ink-700);
+    font-size:12.5px;
+    padding:7px 13px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.15s;
+}
+
+.chip:hover{
+    border-color:var(--blue-500);
+    color:var(--blue-600);
+}
+
+.input-area{
+    padding:16px 30px 22px 30px;
+    background:#fff;
+    border-top:1px solid var(--line);
+    display:flex;
+    gap:12px;
+    flex-shrink:0;
+}
+
+textarea{
+    flex:1;
+    resize:none;
+    height:52px;
+    padding:14px 16px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    outline:none;
+    font-size:14.5px;
+    transition:.2s;
+    font-family:inherit;
+    background:var(--paper);
+}
+
+textarea:focus{
+    border-color:var(--blue-500);
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(76,139,255,.15);
+}
+
+.send-btn{
+    width:52px;
+    border:none;
+    border-radius:12px;
+    background:var(--navy-900);
+    color:#fff;
+    font-size:19px;
+    cursor:pointer;
+    transition:.2s;
+    flex-shrink:0;
+}
+
+.send-btn:hover{
+    background:var(--blue-600);
+}
+
+.typing{
+    display:flex;
+    gap:5px;
+    align-items:center;
+    padding:4px 0;
+}
+
+.typing span{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--blue-500);
+    animation:bounce 1.2s infinite;
+}
+
+.typing span:nth-child(2){ animation-delay:.15s; }
+.typing span:nth-child(3){ animation-delay:.3s; }
+
+@keyframes bounce{
+    0%,80%,100%{ transform:scale(.5); opacity:.5; }
+    40%{ transform:scale(1); opacity:1; }
+}
+
+@keyframes fade{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+/* ============ RIWAYAT VIEW ============ */
+
+.view-inner{
+    padding:26px 30px;
+    max-width:880px;
+}
+
+.history-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.refresh-btn{
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--navy-900);
+    padding:8px 14px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:.15s;
+}
+
+.refresh-btn:hover{
+    border-color:var(--blue-500);
+    color:var(--blue-600);
+}
+
+.history-item{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    margin-bottom:12px;
+}
+
+.history-q{
+    font-weight:600;
+    color:var(--navy-900);
+    font-size:14.5px;
+    margin-bottom:6px;
+}
+
+.history-a{
+    font-size:13.5px;
+    color:var(--ink-700);
+    line-height:1.6;
+    margin-bottom:10px;
+}
+
+.history-meta{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:11.5px;
+    color:var(--ink-400);
+}
+
+.badge{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:2px 9px;
+    border-radius:20px;
+    font-weight:500;
+}
+
+.badge.good{ background:rgba(46,158,91,.12); color:var(--good); }
+.badge.mid{ background:rgba(217,138,31,.12); color:var(--warn); }
+.badge.low{ background:rgba(214,69,69,.12); color:var(--bad); }
+
+.empty-state{
+    text-align:center;
+    padding:70px 20px;
+    color:var(--ink-400);
+}
+
+.empty-state .icon{
+    font-size:40px;
+    margin-bottom:14px;
+}
+
+.empty-state h3{
+    color:var(--navy-900);
+    font-size:16px;
+    margin-bottom:6px;
+}
+
+.empty-state p{
+    font-size:13.5px;
+}
+
+/* ============ TENTANG VIEW ============ */
+
+.about-hero{
+    background:linear-gradient(135deg,var(--navy-900),var(--navy-700));
+    color:#fff;
+    padding:38px 34px;
+    border-radius:16px;
+    margin-bottom:26px;
+    position:relative;
+    overflow:hidden;
+}
+
+.about-hero::after{
+    content:"";
+    position:absolute;
+    right:-40px;
+    top:-40px;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    border:1px solid rgba(203,155,61,.3);
+}
+
+.about-hero::before{
+    content:"";
+    position:absolute;
+    right:10px;
+    top:10px;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:1px solid rgba(203,155,61,.22);
+}
+
+.about-hero h2{
+    font-size:24px;
+    font-weight:600;
+    margin-bottom:10px;
+    position:relative;
+}
+
+.about-hero p{
+    font-size:14px;
+    color:rgba(255,255,255,.78);
+    max-width:520px;
+    line-height:1.7;
+    position:relative;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:26px;
+}
+
+.about-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px;
+}
+
+.about-card .num{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--gold-500);
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.about-card h3{
+    font-size:14.5px;
+    color:var(--navy-900);
+    margin-bottom:6px;
+}
+
+.about-card p{
+    font-size:12.5px;
+    color:var(--ink-400);
+    line-height:1.6;
+}
+
+.about-section{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px 24px;
+    margin-bottom:14px;
+}
+
+.about-section h3{
+    font-size:15px;
+    color:var(--navy-900);
+    margin-bottom:10px;
+}
+
+.about-section p, .about-section li{
+    font-size:13.5px;
+    color:var(--ink-700);
+    line-height:1.75;
+}
+
+.about-section ul{
+    padding-left:18px;
+    margin-top:6px;
+}
+
+/* ============ KONTAK VIEW ============ */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1.1fr;
+    gap:20px;
+    align-items:start;
+}
+
+.contact-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px;
+    margin-bottom:14px;
+}
+
+.contact-row{
+    display:flex;
+    gap:14px;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.contact-row:last-child{
+    border-bottom:none;
+}
+
+.contact-icon{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    flex-shrink:0;
+}
+
+.contact-label{
+    font-size:12px;
+    color:var(--ink-400);
+    margin-bottom:2px;
+}
+
+.contact-value{
+    font-size:14px;
+    color:var(--navy-900);
+    font-weight:500;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-group label{
+    display:block;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--ink-700);
+    margin-bottom:6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:11px 13px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    font-size:13.5px;
+    font-family:inherit;
+    outline:none;
+    transition:.2s;
+    background:var(--paper);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    border-color:var(--blue-500);
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(76,139,255,.15);
+}
+
+.form-group textarea{
+    resize:vertical;
+    min-height:90px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:12px;
+    background:var(--navy-900);
+    color:#fff;
+    border:none;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.submit-btn:hover{
+    background:var(--blue-600);
+}
+
+.form-success{
+    display:none;
+    align-items:center;
+    gap:10px;
+    background:rgba(46,158,91,.1);
+    color:var(--good);
+    padding:12px 14px;
+    border-radius:9px;
+    font-size:13px;
+    margin-top:12px;
+}
+
+.form-note{
+    font-size:11.5px;
+    color:var(--ink-400);
+    margin-top:10px;
+    line-height:1.6;
+}
+
+.faq-mini{
+    margin-top:4px;
+}
+
+.faq-mini-item{
+    border-bottom:1px solid var(--line);
+    padding:12px 0;
+    cursor:pointer;
+}
+
+.faq-mini-item:last-child{
+    border-bottom:none;
+}
+
+.faq-mini-q{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--navy-900);
+}
+
+.faq-mini-a{
+    display:none;
+    font-size:12.5px;
+    color:var(--ink-400);
+    margin-top:8px;
+    line-height:1.6;
+}
+
+.faq-mini-item.open .faq-mini-a{
+    display:block;
+}
+
+.faq-mini-item.open .chevron{
+    transform:rotate(180deg);
+}
+
+.chevron{
+    transition:.2s;
+    color:var(--ink-400);
+    font-size:12px;
+}
+
+/* ============ SCROLLBAR ============ */
+
+::-webkit-scrollbar{
+    width:7px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#c7cede;
+    border-radius:10px;
+}
+
+/* ============ MOBILE ============ */
+
+@media(max-width:860px){
+
+    .sidebar{
+        position:fixed;
+        z-index:50;
+        left:0;
+        top:0;
+        bottom:0;
+        transform:translateX(-100%);
+        transition:.25s;
+        box-shadow:0 0 40px rgba(0,0,0,.3);
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .overlay{
+        display:none;
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.4);
+        z-index:40;
+    }
+
+    .overlay.show{
+        display:block;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .bubble{
+        max-width:82%;
+    }
+
+    #chatbox{
+        padding:18px;
+    }
+
+    .input-area{
+        padding:14px 16px 18px 16px;
+    }
+
+    .view-inner{
+        padding:18px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="seal"><span>SCA</span></div>
+            <div>
+                <div class="brand-name">Campus Assistant</div>
+                <div class="brand-sub">Layanan Info Akademik</div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-item active" data-view="chat">
+                <span class="nav-icon">💬</span> Chat
+            </div>
+            <div class="nav-item" data-view="riwayat">
+                <span class="nav-icon">🕘</span> Riwayat Chat
+            </div>
+            <div class="nav-item" data-view="tentang">
+                <span class="nav-icon">ℹ️</span> Tentang
+            </div>
+            <div class="nav-item" data-view="kontak">
+                <span class="nav-icon">🎧</span> Hubungi CS
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div><span class="status-dot"></span>NLP Engine Aktif</div>
+            <div style="margin-top:6px;">Smart Campus Assistant &middot; Tugas Akhir NLP</div>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div style="display:flex;align-items:center;">
+                <button class="menu-btn" id="menuBtn">☰</button>
+                <div>
+                    <h1 id="topbarTitle">Chat</h1>
+                    <div class="sub" id="topbarSub">Tanyakan apa saja seputar layanan akademik kampus</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== VIEW: CHAT ===================== -->
+        <section class="view active" id="view-chat">
+
+            <div id="chatbox">
+                <div class="message bot">
+                    <div class="avatar">🤖</div>
+                    <div class="bubble">
+                        Halo 👋 Saya <b>Smart Campus Assistant</b>.
+                        <br><br>
+                        Saya bisa membantu menjawab pertanyaan seputar KRS, KTM, cuti akademik, wisuda, beasiswa, jadwal kuliah, perpustakaan, pembayaran UKT, skripsi, dan akun SISFO.
+                        <br><br>
+                        Silakan tuliskan pertanyaan Anda di bawah.
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-suggestions" id="quickSuggestions">
+                <div class="chip" data-q="Bagaimana cara mengisi KRS?">Cara mengisi KRS</div>
+                <div class="chip" data-q="Bagaimana cara mendaftar wisuda?">Daftar wisuda</div>
+                <div class="chip" data-q="Bagaimana cara membayar UKT?">Cara bayar UKT</div>
+                <div class="chip" data-q="Apa saja jenis beasiswa yang tersedia?">Jenis beasiswa</div>
+            </div>
+
+            <div class="input-area">
+                <textarea id="question" placeholder="Tulis pertanyaan di sini..."></textarea>
+                <button class="send-btn" onclick="kirim()">➤</button>
+            </div>
+
+        </section>
+
+        <!-- ===================== VIEW: RIWAYAT ===================== -->
+        <section class="view" id="view-riwayat">
+            <div class="view-inner" style="width:100%;max-width:880px;margin:0 auto;">
+
+                <div class="history-toolbar">
+                    <div style="font-size:13px;color:var(--ink-400);" id="historyCount">Memuat riwayat...</div>
+                    <button class="refresh-btn" onclick="muatRiwayat()">⟳ Muat Ulang</button>
+                </div>
+
+                <div id="historyList"></div>
+
+            </div>
+        </section>
+
+        <!-- ===================== VIEW: TENTANG ===================== -->
+        <section class="view" id="view-tentang">
+            <div class="view-inner" style="width:100%;max-width:880px;margin:0 auto;">
+
+                <div class="about-hero">
+                    <h2>Asisten virtual seputar layanan akademik kampus</h2>
+                    <p>Smart Campus Assistant adalah chatbot berbasis Natural Language Processing yang dikembangkan sebagai tugas akhir, untuk membantu mahasiswa mendapatkan jawaban cepat atas pertanyaan administrasi akademik sehari-hari.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="num">METODE</div>
+                        <h3>TF-IDF + Cosine Similarity</h3>
+                        <p>Pertanyaan pengguna dibandingkan dengan basis data FAQ menggunakan pembobotan kata TF-IDF dan diukur kemiripannya lewat cosine similarity.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="num">CAKUPAN</div>
+                        <h3>10 Kategori Layanan</h3>
+                        <p>KRS, KTM, cuti akademik, wisuda, beasiswa, jadwal kuliah, perpustakaan, pembayaran, skripsi, dan akun SISFO.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="num">BAHASA</div>
+                        <h3>Preprocessing Bahasa Indonesia</h3>
+                        <p>Case folding, penghapusan tanda baca, dan stopword removal Bahasa Indonesia sebelum teks dianalisis.</p>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h3>Bagaimana cara kerjanya?</h3>
+                    <p>Setiap pertanyaan yang dikirim akan melalui tahap pra-pemrosesan teks, kemudian dibandingkan kemiripannya dengan seluruh pertanyaan pada basis data FAQ. Sistem akan menampilkan jawaban dari pertanyaan FAQ yang paling mirip, lengkap dengan skor keyakinan (confidence score).</p>
+                    <ul>
+                        <li>Skor &ge; 85%: keyakinan Sangat Tinggi</li>
+                        <li>Skor 70&ndash;84%: keyakinan Tinggi</li>
+                        <li>Skor 50&ndash;69%: keyakinan Sedang</li>
+                        <li>Skor &lt; 40%: pertanyaan dianggap di luar cakupan data</li>
+                    </ul>
+                </div>
+
+                <div class="about-section">
+                    <h3>Batasan sistem</h3>
+                    <p>Karena menggunakan pendekatan pencocokan kata (bukan pemahaman makna secara penuh), chatbot ini mungkin belum bisa menjawab pertanyaan dengan gaya bahasa yang sangat berbeda dari data pelatihan, atau pertanyaan di luar topik akademik kampus yang telah didaftarkan.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================== VIEW: KONTAK ===================== -->
+        <section class="view" id="view-kontak">
+            <div class="view-inner" style="width:100%;max-width:920px;margin:0 auto;">
+
+                <div class="contact-grid">
+
+                    <div>
+                        <div class="contact-card">
+                            <h3 style="font-size:15px;color:var(--navy-900);margin-bottom:4px;">Kontak Customer Service</h3>
+                            <p style="font-size:12.5px;color:var(--ink-400);margin-bottom:6px;">Butuh bantuan lebih lanjut? Hubungi kami melalui salah satu kanal berikut.</p>
+
+                            <div class="contact-row">
+                                <div class="contact-icon">✉️</div>
+                                <div>
+                                    <div class="contact-label">Email</div>
+                                    <div class="contact-value">upiyptk@kampus.ac.id</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-row">
+                                <div class="contact-icon">💬</div>
+                                <div>
+                                    <div class="contact-label">WhatsApp</div>
+                                    <div class="contact-value">+62-85841-8759-89</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-row">
+                                <div class="contact-icon">🏢</div>
+                                <div>
+                                    <div class="contact-label">Loket Gedung</div>
+                                    <div class="contact-value">Gedung Rektorat</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-row">
+                                <div class="contact-icon">🕒</div>
+                                <div>
+                                    <div class="contact-label">Jam Operasional</div>
+                                    <div class="contact-value">Senin&ndash;Jumat, 08.00&ndash;16.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <h3 style="font-size:15px;color:var(--navy-900);margin-bottom:10px;">Pertanyaan Umum</h3>
+                            <div class="faq-mini" id="faqMini">
+                                <div class="faq-mini-item">
+                                    <div class="faq-mini-q">Apakah chatbot ini tersedia 24 jam? <span class="chevron">⌄</span></div>
+                                    <div class="faq-mini-a">Ya, chatbot dapat diakses kapan saja. Namun untuk kasus yang tidak terjawab, silakan hubungi CS pada jam operasional.</div>
+                                </div>
+                                <div class="faq-mini-item">
+                                    <div class="faq-mini-q">Bagaimana jika jawaban chatbot kurang tepat? <span class="chevron">⌄</span></div>
+                                    <div class="faq-mini-a">Silakan kirimkan pertanyaan Anda melalui form di samping, tim CS akan membantu secara langsung.</div>
+                                </div>
+                                <div class="faq-mini-item">
+                                    <div class="faq-mini-q">Apakah riwayat chat saya tersimpan? <span class="chevron">⌄</span></div>
+                                    <div class="faq-mini-a">Ya, seluruh percakapan tercatat pada menu Riwayat Chat untuk keperluan evaluasi sistem.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3 style="font-size:15px;color:var(--navy-900);margin-bottom:4px;">Kirim Pesan ke Customer Service</h3>
+                        <p style="font-size:12.5px;color:var(--ink-400);margin-bottom:16px;">Isi form berikut jika pertanyaan Anda belum terjawab oleh chatbot.</p>
+
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label>Nama Lengkap</label>
+                                <input type="text" required placeholder="Nama Anda">
+                            </div>
+                            <div class="form-group">
+                                <label>NOBP</label>
+                                <input type="text" required placeholder="Nomor Induk Mahasiswa">
+                            </div>
+                            <div class="form-group">
+                                <label>Kategori</label>
+                                <select>
+                                    <option>KRS</option>
+                                    <option>KTM</option>
+                                    <option>Cuti Akademik</option>
+                                    <option>Wisuda</option>
+                                    <option>Beasiswa</option>
+                                    <option>Pembayaran</option>
+                                    <option>Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pesan</label>
+                                <textarea required placeholder="Tuliskan kendala atau pertanyaan Anda..."></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Kirim Pesan</button>
+                            <div class="form-success" id="formSuccess">✅ Pesan tersimpan. Tim CS akan merespons melalui email Anda.</div>
+                            <div class="form-note">Catatan: form ini masih berupa simulasi tampilan (frontend-only). Untuk mengaktifkan pengiriman pesan sungguhan, perlu ditambahkan endpoint backend khusus.</div>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+/* ============ NAVIGASI ANTAR VIEW ============ */
+
+const navItems = document.querySelectorAll(".nav-item");
+const views = document.querySelectorAll(".view");
+const topbarTitle = document.getElementById("topbarTitle");
+const topbarSub = document.getElementById("topbarSub");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const menuBtn = document.getElementById("menuBtn");
+
+const viewMeta = {
+    chat: ["Chat", "Tanyakan apa saja seputar layanan akademik kampus"],
+    riwayat: ["Riwayat Chat", "Daftar percakapan yang pernah Anda lakukan"],
+    tentang: ["Tentang", "Informasi seputar Smart Campus Assistant"],
+    kontak: ["Hubungi CS", "Butuh bantuan langsung dari tim kami?"]
+};
+
+navItems.forEach(item => {
+    item.addEventListener("click", () => {
+        const target = item.dataset.view;
+
+        navItems.forEach(n => n.classList.remove("active"));
+        item.classList.add("active");
+
+        views.forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + target).classList.add("active");
+
+        topbarTitle.textContent = viewMeta[target][0];
+        topbarSub.textContent = viewMeta[target][1];
+
+        if (target === "riwayat") {
+            muatRiwayat();
+        }
+
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+    });
+});
+
+menuBtn.addEventListener("click", () => {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+});
+
+overlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+/* ============ CHAT ============ */
+
+const chatbox = document.getElementById("chatbox");
+const question = document.getElementById("question");
+
+function getTime() {
+    return new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+}
+
+function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+function tambahPesan(html, tipe) {
+    const pesan = document.createElement("div");
+    pesan.className = "message " + tipe;
+
+    if (tipe === "bot") {
+        pesan.innerHTML = `
+            <div class="avatar">🤖</div>
+            <div class="bubble">${html}<div class="time">${getTime()}</div></div>
+        `;
+    } else {
+        pesan.innerHTML = `
+            <div class="bubble">${html}<div class="time">${getTime()}</div></div>
+            <div class="avatar">👤</div>
+        `;
+    }
+
+    chatbox.appendChild(pesan);
+    chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function levelClass(level) {
+    if (level === "Sangat Tinggi" || level === "Tinggi") return "good";
+    if (level === "Sedang") return "mid";
+    return "low";
+}
+
+async function kirim(customQuestion) {
+    const q = (customQuestion !== undefined ? customQuestion : question.value).trim();
+    if (!q) return;
+
+    tambahPesan(escapeHtml(q), "user");
+    question.value = "";
+
+    const loading = document.createElement("div");
+    loading.className = "message bot";
+    loading.id = "loading";
+    loading.innerHTML = `
+        <div class="avatar">🤖</div>
+        <div class="bubble">
+            <div class="typing"><span></span><span></span><span></span></div>
+        </div>
+    `;
+    chatbox.appendChild(loading);
+    chatbox.scrollTop = chatbox.scrollHeight;
+
+    try {
+        const res = await fetch("/chat/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: q })
+        });
+
+        const data = await res.json();
+
+        await new Promise(resolve => setTimeout(resolve, 500));
+        document.getElementById("loading")?.remove();
+
+        tambahPesan(`
+            <div>${escapeHtml(data.answer)}</div>
+            <div class="nlp-card">
+                <div class="nlp-title">Hasil Analisis NLP</div>
+                <div class="row"><span>Kategori</span><span class="val">${escapeHtml(String(data.category))}</span></div>
+                <div class="row"><span>Confidence</span><span class="val">${data.confidence}%</span></div>
+                <div class="row"><span>Level</span><span class="val">${escapeHtml(String(data.confidence_level))}</span></div>
+                <div class="row"><span>Waktu Respons</span><span class="val">${data.response_time_ms} ms</span></div>
+            </div>
+        `, "bot");
+
+    } catch (err) {
+        document.getElementById("loading")?.remove();
+        tambahPesan("❌ Terjadi kesalahan saat menghubungi server.", "bot");
+        console.error(err);
+    }
+}
+
+question.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        kirim();
+    }
+});
+
+document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => kirim(chip.dataset.q));
+});
+
+/* ============ RIWAYAT ============ */
+
+async function muatRiwayat() {
+    const list = document.getElementById("historyList");
+    const count = document.getElementById("historyCount");
+
+    list.innerHTML = `<div class="empty-state"><div class="icon">⏳</div><p>Memuat riwayat percakapan...</p></div>`;
+
+    try {
+        const res = await fetch("/history/");
+        const data = await res.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+            count.textContent = "Belum ada riwayat";
+            list.innerHTML = `
+                <div class="empty-state">
+                    <div class="icon">🗂️</div>
+                    <h3>Belum ada riwayat</h3>
+                    <p>Riwayat percakapan Anda akan muncul di sini.</p>
+                </div>
+            `;
+            return;
+        }
+
+        count.textContent = data.length + " percakapan tercatat";
+
+        list.innerHTML = data.map(item => {
+            const cls = item.confidence >= 70 ? "good" : (item.confidence >= 40 ? "mid" : "low");
+            return `
+                <div class="history-item">
+                    <div class="history-q">🙋 ${escapeHtml(item.question)}</div>
+                    <div class="history-a">🤖 ${escapeHtml(item.answer)}</div>
+                    <div class="history-meta">
+                        <span class="badge ${cls}">${item.confidence}%</span>
+                        <span>${escapeHtml(String(item.created_at || ""))}</span>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+    } catch (err) {
+        count.textContent = "";
+        list.innerHTML = `
+            <div class="empty-state">
+                <div class="icon">⚠️</div>
+                <h3>Gagal memuat riwayat</h3>
+                <p>Periksa koneksi ke server lalu coba lagi.</p>
+            </div>
+        `;
+        console.error(err);
+    }
+}
+
+/* ============ FAQ MINI (KONTAK) ============ */
+
+document.querySelectorAll(".faq-mini-item").forEach(item => {
+    item.addEventListener("click", () => {
+        item.classList.toggle("open");
+    });
+});
+
+/* ============ FORM KONTAK (SIMULASI) ============ */
+
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("formSuccess").style.display = "flex";
+    this.reset();
+    setTimeout(() => {
+        document.getElementById("formSuccess").style.display = "none";
+    }, 4000);
+});
+
+</script>
+</body>
+</html>

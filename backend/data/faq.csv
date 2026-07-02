@@ -1,0 +1,49 @@
+id,category,question,answer,keyword
+1,KRS,Bagaimana cara mengisi KRS?,"Silakan login ke SISFO kemudian pilih menu KRS, lalu pilih mata kuliah sesuai jadwal.",krs sisfo isi
+2,KRS,Kapan jadwal pengisian KRS?,Jadwal pengisian KRS mengikuti kalender akademik yang ditetapkan kampus setiap awal semester.,jadwal krs kapan
+3,KRS,Apa syarat mengisi KRS?,Mahasiswa harus melakukan registrasi ulang dan tidak memiliki tunggakan administrasi.,syarat krs registrasi
+4,KRS,Siapa yang menyetujui KRS?,KRS disetujui oleh dosen pembimbing akademik (dosen PA) melalui SISFO.,dosen pa setuju krs
+5,KRS,Bagaimana jika KRS ditolak dosen PA?,Perbaiki mata kuliah sesuai arahan dosen pembimbing akademik lalu ajukan ulang.,krs ditolak revisi
+6,KRS,Bagaimana cara mengubah atau membatalkan KRS?,Perubahan atau pembatalan KRS hanya bisa dilakukan pada masa revisi KRS sesuai jadwal akademik.,ubah batal krs
+7,KRS,Bagaimana cara melihat status KRS?,Status KRS dapat dilihat pada menu Riwayat KRS di SISFO.,status krs cek
+8,KRS,Berapa maksimal SKS yang bisa diambil dalam satu semester?,"Maksimal SKS yang bisa diambil tergantung IPK semester sebelumnya, umumnya 24 SKS untuk IPK di atas 3.0.",sks maksimal ambil
+9,KTM,Bagaimana cara membuat KTM baru?,Ajukan permohonan KTM baru melalui loket BAAK dengan membawa bukti pembayaran semester.,ktm baru buat
+10,KTM,"KTM saya hilang, bagaimana cara mengurusnya?",Buat surat kehilangan dari kepolisian lalu bawa ke BAAK untuk pengajuan KTM pengganti.,ktm hilang ganti
+11,KTM,Berapa lama proses pembuatan KTM?,Proses pembuatan KTM baru biasanya memakan waktu 3-5 hari kerja.,ktm lama proses
+12,KTM,Apakah KTM bisa digunakan sebagai kartu perpustakaan?,"Ya, KTM juga berfungsi sebagai kartu anggota perpustakaan kampus.",ktm perpustakaan fungsi
+13,KTM,Apa saja syarat cetak ulang KTM?,"Syaratnya adalah fotokopi KTP, bukti pembayaran UKT terakhir, dan surat kehilangan jika hilang.",syarat cetak ktm
+14,Cuti Akademik,Bagaimana cara mengajukan cuti akademik?,Ajukan surat permohonan cuti akademik ke fakultas dengan persetujuan dosen PA dan orang tua.,cuti akademik ajukan
+15,Cuti Akademik,Berapa lama maksimal cuti akademik diperbolehkan?,Cuti akademik maksimal diperbolehkan selama 2 semester berturut-turut atau tidak berturut-turut.,cuti maksimal semester
+16,Cuti Akademik,Apakah mahasiswa cuti tetap membayar UKT?,Mahasiswa yang mengambil cuti akademik resmi tidak diwajibkan membayar UKT pada semester tersebut.,cuti bayar ukt
+17,Cuti Akademik,Bagaimana cara aktif kembali setelah cuti?,Ajukan surat aktif kembali ke fakultas paling lambat sebelum masa KRS semester berikutnya dibuka.,aktif kembali cuti
+18,Cuti Akademik,Apakah cuti akademik mempengaruhi masa studi?,"Ya, masa cuti akademik tidak dihitung sebagai masa studi aktif sehingga menambah batas waktu kelulusan.",cuti masa studi
+19,Wisuda,Apa syarat mengikuti wisuda?,"Syarat wisuda meliputi lulus sidang skripsi, bebas tunggakan administrasi, dan bebas pustaka.",syarat wisuda daftar
+20,Wisuda,Kapan jadwal wisuda dilaksanakan?,"Wisuda biasanya dilaksanakan dua kali dalam setahun, sesuai pengumuman resmi dari kampus.",jadwal wisuda kapan
+21,Wisuda,Bagaimana cara mendaftar wisuda?,Pendaftaran wisuda dilakukan secara online melalui SISFO pada menu pendaftaran wisuda.,daftar wisuda cara
+22,Wisuda,Berapa biaya pendaftaran wisuda?,"Biaya wisuda bervariasi tergantung kebijakan fakultas, informasi detail dapat dilihat di pengumuman wisuda.",biaya wisuda bayar
+23,Wisuda,Apakah wisuda wajib diikuti?,"Wisuda tidak wajib, mahasiswa yang tidak mengikuti tetap dinyatakan lulus dan bisa mengambil ijazah langsung.",wisuda wajib ikut
+24,Beasiswa,Apa saja jenis beasiswa yang tersedia di kampus?,"Kampus menyediakan beasiswa KIP-Kuliah, beasiswa prestasi, dan beasiswa mitra industri.",jenis beasiswa tersedia
+25,Beasiswa,Bagaimana cara mendaftar beasiswa?,Pendaftaran beasiswa dilakukan melalui portal beasiswa kampus dengan mengunggah dokumen persyaratan.,daftar beasiswa cara
+26,Beasiswa,Apa syarat mendapatkan beasiswa prestasi?,Syaratnya adalah IPK minimal 3.5 dan aktif dalam kegiatan organisasi atau kompetisi.,syarat beasiswa prestasi
+27,Beasiswa,Kapan jadwal pendaftaran beasiswa dibuka?,Jadwal pendaftaran beasiswa umumnya dibuka setiap awal semester ganjil dan genap.,jadwal beasiswa buka
+28,Beasiswa,Apakah beasiswa bisa dicabut?,Beasiswa dapat dicabut jika penerima tidak memenuhi syarat akademik yang ditentukan.,beasiswa dicabut cabut
+29,Jadwal Kuliah,Dimana saya bisa melihat jadwal kuliah?,Jadwal kuliah dapat dilihat melalui SISFO pada menu Jadwal Perkuliahan.,jadwal kuliah lihat
+30,Jadwal Kuliah,Apa yang harus dilakukan jika jadwal kuliah bentrok?,Segera hubungi dosen wali atau bagian akademik fakultas untuk penyesuaian jadwal.,jadwal bentrok kuliah
+31,Jadwal Kuliah,Bagaimana jika dosen tidak hadir mengajar?,Laporkan ke bagian akademik untuk dijadwalkan kelas pengganti.,dosen tidak hadir
+32,Jadwal Kuliah,Apakah jadwal kuliah bisa berubah setelah KRS?,"Jadwal kuliah dapat berubah jika ada revisi dari fakultas, informasi akan disampaikan melalui SISFO.",jadwal berubah revisi
+33,Perpustakaan,Bagaimana cara meminjam buku di perpustakaan?,"Tunjukkan KTM ke petugas perpustakaan dan pilih buku yang ingin dipinjam, maksimal 3 buku per peminjaman.",pinjam buku perpustakaan
+34,Perpustakaan,Berapa lama masa peminjaman buku?,Masa peminjaman buku adalah 7 hari dan dapat diperpanjang satu kali.,masa pinjam buku
+35,Perpustakaan,Apa denda jika terlambat mengembalikan buku?,Denda keterlambatan sebesar Rp1.000 per hari per buku.,denda terlambat buku
+36,Perpustakaan,Apakah perpustakaan menyediakan akses jurnal online?,"Ya, perpustakaan menyediakan akses jurnal dan e-book melalui portal digital library kampus.",jurnal online perpustakaan
+37,Perpustakaan,Bagaimana syarat bebas pustaka untuk wisuda?,Syarat bebas pustaka adalah tidak memiliki pinjaman buku aktif dan tidak ada denda tertunggak.,bebas pustaka syarat
+38,Pembayaran,Bagaimana cara membayar UKT?,Pembayaran UKT dilakukan melalui bank yang ditunjuk kampus menggunakan kode virtual account mahasiswa.,bayar ukt cara
+39,Pembayaran,Kapan batas waktu pembayaran UKT?,"Batas waktu pembayaran UKT biasanya sebelum masa pengisian KRS dimulai, sesuai kalender akademik.",ukt batas waktu
+40,Pembayaran,Apakah UKT bisa dicicil?,UKT dapat dicicil dengan mengajukan permohonan resmi ke bagian keuangan kampus.,ukt cicil bisa
+41,Pembayaran,Bagaimana jika terlambat membayar UKT?,Mahasiswa yang terlambat membayar UKT tidak dapat melakukan pengisian KRS hingga pembayaran diselesaikan.,ukt terlambat bayar
+42,Skripsi,Apa syarat mengajukan judul skripsi?,Mahasiswa minimal telah menempuh 120 SKS dan lulus mata kuliah metodologi penelitian.,syarat judul skripsi
+43,Skripsi,Bagaimana cara memilih dosen pembimbing skripsi?,Dosen pembimbing ditentukan oleh koordinator skripsi berdasarkan bidang keahlian dan topik penelitian.,dosen pembimbing skripsi
+44,Skripsi,Berapa lama batas waktu penyusunan skripsi?,"Batas waktu penyusunan skripsi umumnya 2 semester sejak judul disetujui, dapat diperpanjang dengan alasan tertentu.",skripsi batas waktu
+45,Skripsi,Bagaimana prosedur pendaftaran sidang skripsi?,Mendaftar sidang skripsi dilakukan setelah skripsi disetujui pembimbing dan bebas revisi dari penguji.,sidang skripsi daftar
+46,SISFO,Bagaimana cara login ke SISFO?,Login menggunakan NIM sebagai username dan password default yang diberikan saat registrasi awal.,login sisfo cara
+47,SISFO,"Lupa password SISFO, bagaimana cara reset?",Klik tombol Lupa Password di halaman login SISFO lalu ikuti instruksi reset melalui email terdaftar.,password sisfo lupa
+48,SISFO,Kenapa akun SISFO saya terkunci?,"Akun terkunci biasanya karena salah memasukkan password lebih dari 5 kali, hubungi admin untuk membuka kembali.",sisfo akun terkunci

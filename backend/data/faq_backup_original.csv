@@ -1,0 +1,11 @@
+id,category,question,answer,keyword
+1,KRS,Bagaimana cara mengisi KRS?,Silakan login ke SISFO kemudian pilih menu KRS.,krs sisfo
+2,KRS,Kapan jadwal pengisian KRS?,Jadwal pengisian KRS mengikuti kalender akademik yang ditetapkan kampus.,jadwal krs
+3,KRS,Apa syarat mengisi KRS?,Mahasiswa harus melakukan registrasi dan tidak memiliki tunggakan administrasi.,syarat krs
+4,KRS,Siapa yang menyetujui KRS?,KRS disetujui oleh dosen pembimbing akademik.,dosen pa
+5,KRS,Bagaimana jika KRS ditolak?,Perbaiki mata kuliah sesuai arahan dosen pembimbing akademik.,krs ditolak
+6,KRS,Bagaimana cara mengubah KRS?,Perubahan KRS dilakukan pada masa revisi KRS sesuai jadwal akademik.,ubah krs
+7,KRS,Apakah KRS bisa dibatalkan?,Ya, selama masih dalam masa revisi KRS.,batal krs
+8,KRS,Bagaimana melihat status KRS?,Status KRS dapat dilihat pada menu KRS di SISFO.,status krs
+9,KRS,Apa itu KRS online?,KRS online adalah pengisian rencana studi melalui sistem SISFO.,krs online
+10,KRS,Mengapa KRS tidak bisa disimpan?,Pastikan koneksi internet stabil dan semua persyaratan telah dipenuhi.,error krs
